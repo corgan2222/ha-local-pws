@@ -5,11 +5,10 @@ import errno
 from typing import Any
 
 from homeassistant.config_entries import (
-    SOURCE_RECONFIGURE,
     ConfigEntryState,
     ConfigFlow,
     ConfigFlowResult,
-    OptionsFlowWithReload,
+    OptionsFlow,
 )
 from homeassistant.const import CONF_PORT
 from homeassistant.core import callback
@@ -59,6 +58,53 @@ async def _port_error(port: int) -> str | None:
     return None
 
 
+def _fields() -> dict[Any, Any]:
+    return {
+        probatio.Optional(CONF_WU_ID): TextSelector(),
+        probatio.Optional(CONF_WU_KEY): _PASSWORD,
+        probatio.Optional(CONF_WC_ID): TextSelector(),
+        probatio.Optional(CONF_WC_KEY): _PASSWORD,
+        probatio.Required(CONF_PORT, default=DEFAULT_PORT): cv.port,
+    }
+
+
+def _without_keys(entry: LocalPwsConfigEntry) -> dict[str, Any]:
+    """Return the stored settings that may be shown in a form."""
+    keys = {key_field for _, key_field in _CREDENTIALS}
+    return {k: v for k, v in entry.data.items() if k not in keys}
+
+
+async def _check(
+    user_input: dict[str, Any], entry: LocalPwsConfigEntry | None
+) -> tuple[dict[str, Any], dict[str, str]]:
+    """Return the cleaned input and the errors in it."""
+    # Drop empty fields and stray spaces from copy and paste.
+    data = {
+        key: value.strip() if isinstance(value, str) else value
+        for key, value in user_input.items()
+    }
+    data = {key: value for key, value in data.items() if value != ""}
+    errors: dict[str, str] = {}
+    for id_field, key_field in _CREDENTIALS:
+        # The form never shows a stored key. Empty means unchanged.
+        if entry and id_field in data and data[id_field] == entry.data.get(id_field):
+            data.setdefault(key_field, entry.data[key_field])
+        if (id_field in data) != (key_field in data):
+            missing = key_field if id_field in data else id_field
+            errors[missing] = "incomplete"
+    if not errors and CONF_WU_ID not in data and CONF_WC_ID not in data:
+        errors["base"] = "no_service"
+    # A running listener of ours already holds the current port.
+    ours = (
+        entry is not None
+        and entry.state is ConfigEntryState.LOADED
+        and entry.data[CONF_PORT] == data[CONF_PORT]
+    )
+    if not ours and (error := await _port_error(data[CONF_PORT])):
+        errors[CONF_PORT] = error
+    return data, errors
+
+
 class LocalPwsConfigFlow(ConfigFlow, domain=DOMAIN):
     """Ask for the credentials that are entered in the station."""
 
@@ -67,114 +113,86 @@ class LocalPwsConfigFlow(ConfigFlow, domain=DOMAIN):
     def async_get_options_flow(
         config_entry: LocalPwsConfigEntry,
     ) -> LocalPwsOptionsFlow:
-        """Offer the forecast source as an option."""
+        """Offer all settings behind the configure button."""
         return LocalPwsOptionsFlow()
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Set up the station."""
-        return await self._form("user", user_input)
-
-    async def async_step_reconfigure(
-        self, user_input: dict[str, Any] | None = None
-    ) -> ConfigFlowResult:
-        """Change the settings."""
-        return await self._form("reconfigure", user_input)
-
-    async def _form(
-        self, step_id: str, user_input: dict[str, Any] | None
-    ) -> ConfigFlowResult:
-        entry = (
-            self._get_reconfigure_entry() if self.source == SOURCE_RECONFIGURE else None
-        )
         errors: dict[str, str] = {}
         if user_input is not None:
-            # Drop empty fields and stray spaces from copy and paste.
-            data = {
-                key: value.strip() if isinstance(value, str) else value
-                for key, value in user_input.items()
-            }
-            data = {key: value for key, value in data.items() if value != ""}
-            if entry:
-                # The form never shows a stored key. Empty means unchanged.
-                for id_field, key_field in _CREDENTIALS:
-                    if id_field in data and data[id_field] == entry.data.get(id_field):
-                        data.setdefault(key_field, entry.data[key_field])
-            errors = await self._validate(data, entry)
+            data, errors = await _check(user_input, None)
             if not errors:
-                if entry:
-                    return self.async_update_reload_and_abort(entry, data=data)
                 source = data.pop(CONF_FORECAST_ENTITY, None)
                 return self.async_create_entry(
                     title="Weather station",
                     data=data,
                     options={CONF_FORECAST_ENTITY: source} if source else {},
                 )
-
-        fields: dict[Any, Any] = {
-            probatio.Optional(CONF_WU_ID): TextSelector(),
-            probatio.Optional(CONF_WU_KEY): _PASSWORD,
-            probatio.Optional(CONF_WC_ID): TextSelector(),
-            probatio.Optional(CONF_WC_KEY): _PASSWORD,
-            probatio.Required(CONF_PORT, default=DEFAULT_PORT): cv.port,
-        }
-        suggested = user_input or {}
-        if entry is None:
-            fields[probatio.Optional(CONF_FORECAST_ENTITY)] = _forecast_selector([])
-        elif user_input is None:
-            keys = {key_field for _, key_field in _CREDENTIALS}
-            suggested = {k: v for k, v in entry.data.items() if k not in keys}
+        fields = _fields()
+        fields[probatio.Optional(CONF_FORECAST_ENTITY)] = _forecast_selector([])
         return self.async_show_form(
-            step_id=step_id,
+            step_id="user",
             data_schema=self.add_suggested_values_to_schema(
-                probatio.Schema(fields), suggested
+                probatio.Schema(fields), user_input or {}
             ),
             errors=errors,
         )
 
-    async def _validate(
-        self, data: dict[str, Any], entry: LocalPwsConfigEntry | None
-    ) -> dict[str, str]:
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Change the credentials or the port."""
+        entry = self._get_reconfigure_entry()
         errors: dict[str, str] = {}
-        for id_field, key_field in _CREDENTIALS:
-            if (id_field in data) != (key_field in data):
-                missing = key_field if id_field in data else id_field
-                errors[missing] = "incomplete"
-        if not errors and CONF_WU_ID not in data and CONF_WC_ID not in data:
-            errors["base"] = "no_service"
-        # A running listener of ours already holds the current port.
-        ours = (
-            entry is not None
-            and entry.state is ConfigEntryState.LOADED
-            and entry.data[CONF_PORT] == data[CONF_PORT]
+        if user_input is not None:
+            data, errors = await _check(user_input, entry)
+            if not errors:
+                return self.async_update_reload_and_abort(entry, data=data)
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=self.add_suggested_values_to_schema(
+                probatio.Schema(_fields()), user_input or _without_keys(entry)
+            ),
+            errors=errors,
         )
-        if not ours and (error := await _port_error(data[CONF_PORT])):
-            errors[CONF_PORT] = error
-        return errors
 
 
-class LocalPwsOptionsFlow(OptionsFlowWithReload):
-    """Choose where the forecast comes from."""
+class LocalPwsOptionsFlow(OptionsFlow):
+    """Change all settings in one form."""
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Show the only page."""
+        entry: LocalPwsConfigEntry = self.config_entry
+        errors: dict[str, str] = {}
         if user_input is not None:
-            return self.async_create_entry(data=user_input)
+            data, errors = await _check(user_input, entry)
+            if not errors:
+                source = data.pop(CONF_FORECAST_ENTITY, None)
+                options = {CONF_FORECAST_ENTITY: source} if source else {}
+                self.hass.config_entries.async_update_entry(
+                    entry, data=data, options=options
+                )
+                self.hass.config_entries.async_schedule_reload(entry.entry_id)
+                return self.async_create_entry(data=options)
         own_entities = [
             item.entity_id
             for item in er.async_entries_for_config_entry(
-                er.async_get(self.hass), self.config_entry.entry_id
+                er.async_get(self.hass), entry.entry_id
             )
         ]
-        schema = probatio.Schema(
-            {probatio.Optional(CONF_FORECAST_ENTITY): _forecast_selector(own_entities)}
+        fields = _fields()
+        fields[probatio.Optional(CONF_FORECAST_ENTITY)] = _forecast_selector(
+            own_entities
         )
         return self.async_show_form(
             step_id="init",
             data_schema=self.add_suggested_values_to_schema(
-                schema, self.config_entry.options
+                probatio.Schema(fields),
+                user_input or {**_without_keys(entry), **entry.options},
             ),
+            errors=errors,
         )

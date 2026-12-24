@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="t d">
+<title id="t">So kommen die Meldungen zu Home Assistant</title>
+<desc id="d">Die Station fragt den lokalen DNS-Server nach der Adresse von Wunderground oder Weathercloud. Der DNS-Server antwortet mit der Adresse von Home Assistant. Die Station sendet ihre Messwerte dann an Home Assistant statt ins Internet.</desc>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.h{font-size:17px;font-weight:600}.s{font-size:13px;fill:#9aa7b8}.z{font-size:12px;font-weight:600;letter-spacing:1.5px;fill:#7f8da0}
+.n{font-size:13px;font-weight:700;fill:#0d1520;text-anchor:middle}.l{font-size:14px;font-weight:600}.w{fill:#eef3f9}
+.r{stroke-dasharray:10 8;animation:f 1s linear infinite}@keyframes f{to{stroke-dashoffset:-18}}
+@media (prefers-reduced-motion:reduce){.m{display:none}.r{animation:none}}
+</style>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1a29"/><stop offset="1" stop-color="#0b121c"/></linearGradient>
+<marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffb547"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38c6f4"/></marker></defs>
+<rect width="960" height="500" rx="20" fill="url(#g)"/>
+<rect x="24" y="24" width="654" height="452" rx="18" fill="#38c6f4" fill-opacity=".05" stroke="#2b5872" stroke-dasharray="5 6"/>
+<text x="44" y="52" class="z">DEIN NETZ</text><text x="706" y="52" class="z">INTERNET</text>
+<path d="M270 255 H706 M706 187 V323 M706 187 H718 M706 323 H718" fill="none" stroke="#66758a" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>
+<text x="350" y="243" class="s">eigentlicher Weg</text>
+<circle cx="678" cy="255" r="19" fill="#0d1520" stroke="#f2616b" stroke-width="3"/><path d="M671 248l14 14m0-14l-14 14" stroke="#f2616b" stroke-width="3.5" stroke-linecap="round"/>
+<g opacity=".72"><rect x="718" y="149" width="218" height="76" rx="14" fill="#1b2430" stroke="#3b4757"/><path d="M746 197a10 10 0 0 1 1-20 14 14 0 0 1 26-3 11 11 0 0 1 3 23z" fill="#8b98a9"/><text x="790" y="185" class="h" fill="#c3ccd8">Wunderground</text><text x="790" y="205" class="s">bekommt keine Daten</text></g><g opacity=".72"><rect x="718" y="285" width="218" height="76" rx="14" fill="#1b2430" stroke="#3b4757"/><path d="M746 333a10 10 0 0 1 1-20 14 14 0 0 1 26-3 11 11 0 0 1 3 23z" fill="#8b98a9"/><text x="790" y="321" class="h" fill="#c3ccd8">Weathercloud</text><text x="790" y="341" class="s">bekommt keine Daten</text></g>
+<path d="M155 180 V112 H430" fill="none" stroke="#ffb547" stroke-width="2.5" marker-end="url(#ab)"/>
+<path d="M430 148 H200 V180" fill="none" stroke="#ffb547" stroke-width="2.5" marker-end="url(#ab)"/>
+<circle cx="155" cy="112" r="12" fill="#ffb547"/><text x="155" y="117" class="n">1</text><text x="177" y="102" class="l" fill="#ffd596">Wo ist Wunderground?</text>
+<circle cx="414" cy="148" r="12" fill="#ffb547"/><text x="414" y="153" class="n">2</text><text x="214" y="170" class="l" fill="#ffd596">Unter 192.168.1.10</text>
+<path d="M155 330 V398 H430" fill="none" stroke="#38c6f4" stroke-width="5" class="r" marker-end="url(#ag)"/>
+<circle cx="155" cy="398" r="12" fill="#38c6f4"/><text x="155" y="403" class="n">3</text><text x="190" y="384" class="l" fill="#9fe4fb">Messwerte</text>
+<circle class="m" r="5" fill="#ffe2b0"><animateMotion dur="3.6s" begin="-0s" repeatCount="indefinite" path="M155 180 V112 H430"/></circle><circle class="m" r="5" fill="#ffe2b0"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite" path="M430 148 H200 V180"/></circle><circle class="m" r="6" fill="#fff"><animateMotion dur="2.4s" begin="-0s" repeatCount="indefinite" path="M155 330 V398 H430"/></circle><circle class="m" r="6" fill="#fff"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M155 330 V398 H430"/></circle>
+<rect x="50" y="180" width="220" height="150" rx="16" fill="#16293b" stroke="#3f86a8" stroke-width="1.5"/>
+<g fill="none" stroke="#eef3f9" stroke-width="3" stroke-linecap="round"><path d="M160 200v34M136 206h48"/><path d="M184 206l10-6v12z" fill="#eef3f9"/></g><circle cx="134" cy="206" r="6" fill="#eef3f9"/><path d="M146 234h28" stroke="#eef3f9" stroke-width="3" stroke-linecap="round"/>
+<g text-anchor="middle"><text x="160" y="264" class="h w">Wetterstation</text><text x="160" y="286" class="s">will senden an</text><text x="160" y="306" class="s">Wunderground, Weathercloud</text></g>
+<rect x="430" y="82" width="216" height="96" rx="16" fill="#2c2415" stroke="#a87a30" stroke-width="1.5"/>
+<g stroke="#ffb547" stroke-width="2.5" fill="none"><rect x="450" y="111" width="34" height="14" rx="3"/><rect x="450" y="131" width="34" height="14" rx="3"/><path d="M457 118h.1M457 138h.1" stroke-linecap="round" stroke-width="4"/></g>
+<text x="498" y="126" class="h w">Dein DNS-Server</text><text x="498" y="147" class="s">mit zwei Umleitungen</text>
+<rect x="430" y="318" width="216" height="140" rx="16" fill="#0f3145" stroke="#38c6f4" stroke-width="2"/>
+<path d="M465 336l17 16h-4v17h-26v-17h-4z" fill="#38c6f4"/><circle cx="465" cy="355" r="4" fill="#0f3145"/>
+<text x="494" y="351" class="h w">Home Assistant</text><text x="494" y="370" class="s">192.168.1.10</text>
+<g stroke="#5fe0a0" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M452 396l4 4 8-9M452 418l4 4 8-9M452 440l4 4 8-9"/></g>
+<g font-size="14" fill="#dbe7f2"><text x="476" y="401">prüft ID und Schlüssel</text><text x="476" y="423">ein Sensor je Wert</text><text x="476" y="445">Wetter-Entität</text></g>
+</svg>

@@ -299,12 +299,52 @@ async def test_reconfigure_while_port_is_taken(hass, config, port) -> None:
     assert result["errors"] == {"port": "port_in_use"}
 
 
-async def test_options(hass, entry) -> None:
-    flow = await hass.config_entries.options.async_init(entry.entry_id)
-    (field,) = flow["data_schema"].schema.values()
-    assert field.config["exclude_entities"] == [WEATHER]
-    await hass.config_entries.options.async_configure(flow["flow_id"], {})
-    await hass.async_block_till_done()
+async def test_options(hass, entry, config, port) -> None:
+    options = hass.config_entries.options
+
+    async def submit(data):
+        flow = await options.async_init(entry.entry_id)
+        result = await options.async_configure(flow["flow_id"], data)
+        await hass.async_block_till_done()
+        return result
+
+    form = await options.async_init(entry.entry_id)
+    fields = form["data_schema"].schema
+    assert fields["forecast_entity"].config["exclude_entities"] == [WEATHER]
+    shown = str([key.description for key in fields])
+    assert "wu-id" in shown
+    assert SOURCE in shown
+    assert "secret" not in shown
+
+    # Mistakes are reported and change nothing
+    result = await submit({"port": port, "wunderground_id": "new"})
+    assert result["errors"] == {"wunderground_key": "incomplete"}
+    assert (await submit({"port": port}))["errors"] == {"base": "no_service"}
+    assert entry.data == config
+
+    # Only the forecast source changes, empty keys stay
+    ids = {"wunderground_id": "wu-id", "weathercloud_id": "wc-id"}
+    result = await submit({"port": port, "forecast_entity": "weather.other"} | ids)
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert entry.data == config
+    assert entry.options == {"forecast_entity": "weather.other"}
+
+    # Only a key changes, the listener uses it at once
+    await submit(
+        {
+            "port": port,
+            "wunderground_key": "changed",
+            "forecast_entity": "weather.other",
+        }
+        | ids
+    )
+    assert entry.data == config | {"wunderground_key": "changed"}
+    assert (await send(hass, port, f"{WU}&tempf=50"))[0] == 401
+    new = WU.replace("wu-secret", "changed")
+    assert (await send(hass, port, f"{new}&tempf=50"))[0] == 200
+
+    # A cleared source is removed
+    await submit({"port": port} | ids)
     assert entry.options == {}
     assert entry.state is config_entries.ConfigEntryState.LOADED
 

@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Set up the weather station",
-        "description": "Enter the same ID and key here that are entered in the station. One of the two services is enough. Uploads with other credentials are rejected.",
+        "description": "Enter the same ID and key here that are entered in the station. Without an account you can make up both. One of the two services is enough. Uploads with other credentials are rejected.",
         "data": {
           "wunderground_id": "Wunderground station ID",
           "wunderground_key": "Wunderground station key",
@@ -53,15 +53,31 @@
   "options": {
     "step": {
       "init": {
-        "title": "Forecast",
-        "description": "Leave the field empty to use the station without a forecast.",
+        "title": "Settings",
+        "description": "Change your settings. Stored keys are not shown: leave a key empty to keep it. To stop using a service, clear its ID. Leave the forecast source empty to use the station without a forecast.",
         "data": {
-          "forecast_entity": "Forecast source"
+          "wunderground_id": "Wunderground station ID",
+          "wunderground_key": "Wunderground station key",
+          "weathercloud_id": "Weathercloud ID",
+          "weathercloud_key": "Weathercloud key",
+          "forecast_entity": "Forecast source",
+          "port": "Port"
         },
         "data_description": {
+          "wunderground_id": "The station ID that is entered in the station.",
+          "wunderground_key": "The station key that is entered in the station, not the password of the website.",
+          "weathercloud_id": "The Weathercloud ID that is entered in the station.",
+          "weathercloud_key": "The Weathercloud key that is entered in the station.",
+          "port": "Most stations can only send to port 80.",
           "forecast_entity": "An existing weather entity that provides the forecast and the condition (sunny, cloudy and so on)."
         }
       }
+    },
+    "error": {
+      "incomplete": "ID and key belong together, please fill in both.",
+      "no_service": "Fill in ID and key for at least one service.",
+      "port_in_use": "Another program already uses this port.",
+      "port_denied": "Home Assistant is not allowed to open this port."
     }
   },
   "entity": {
