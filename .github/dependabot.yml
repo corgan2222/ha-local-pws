@@ -12,3 +12,5 @@ updates:
       # homeassistant is pinned transitively via pytest-homeassistant-custom-component
       # and tracked through hacs.json; do not bump it independently.
       - dependency-name: "homeassistant"
+      # has to match the version that Home Assistant ships
+      - dependency-name: "habluetooth"

@@ -1,2 +1,4 @@
 # Pins the matching Home Assistant version transitively.
 pytest-homeassistant-custom-component==0.13.375
+# The version Home Assistant 2026.10 ships. Newer ones break the test plugin.
+habluetooth==7.1.2
