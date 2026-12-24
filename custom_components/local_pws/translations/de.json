@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Wetterstation einrichten",
-        "description": "Trage hier dieselbe ID und denselben Schlüssel ein wie in der Station. Einer der beiden Dienste reicht. Meldungen mit anderen Zugangsdaten werden abgelehnt.",
+        "description": "Trage hier dieselbe ID und denselben Schlüssel ein wie in der Station. Ohne Konto kannst du dir beides ausdenken. Einer der beiden Dienste reicht. Meldungen mit anderen Zugangsdaten werden abgelehnt.",
         "data": {
           "wunderground_id": "Wunderground Stations-ID",
           "wunderground_key": "Wunderground Stations-Schlüssel",
@@ -53,15 +53,31 @@
   "options": {
     "step": {
       "init": {
-        "title": "Vorhersage",
-        "description": "Lass das Feld leer, wenn du die Station ohne Vorhersage nutzen willst.",
+        "title": "Einstellungen",
+        "description": "Ändere hier deine Einstellungen. Gespeicherte Schlüssel werden nicht angezeigt: Lass einen Schlüssel leer, damit er bleibt. Wenn du einen Dienst nicht mehr nutzt, leere seine ID. Ohne Quelle der Vorhersage zeigt die Station nur ihre Messwerte.",
         "data": {
-          "forecast_entity": "Quelle der Vorhersage"
+          "wunderground_id": "Wunderground Stations-ID",
+          "wunderground_key": "Wunderground Stations-Schlüssel",
+          "weathercloud_id": "Weathercloud ID",
+          "weathercloud_key": "Weathercloud Schlüssel",
+          "forecast_entity": "Quelle der Vorhersage",
+          "port": "Port"
         },
         "data_description": {
+          "wunderground_id": "Die Stations-ID, die in der Station eingetragen ist.",
+          "wunderground_key": "Der Stations-Schlüssel, der in der Station eingetragen ist, nicht das Passwort der Webseite.",
+          "weathercloud_id": "Die Weathercloud ID, die in der Station eingetragen ist.",
+          "weathercloud_key": "Der Weathercloud Schlüssel, der in der Station eingetragen ist.",
+          "port": "Die meisten Stationen können nur an Port 80 senden.",
           "forecast_entity": "Eine vorhandene Wetter-Entität, die Vorhersage und Wetterlage (sonnig, bewölkt usw.) liefert."
         }
       }
+    },
+    "error": {
+      "incomplete": "ID und Schlüssel gehören zusammen, bitte beide ausfüllen.",
+      "no_service": "Fülle ID und Schlüssel für mindestens einen Dienst aus.",
+      "port_in_use": "Ein anderes Programm benutzt diesen Port bereits.",
+      "port_denied": "Home Assistant darf diesen Port nicht öffnen."
     }
   },
   "entity": {
