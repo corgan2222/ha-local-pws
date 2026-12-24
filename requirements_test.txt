@@ -1,0 +1,2 @@
+# Pins the matching Home Assistant version transitively.
+pytest-homeassistant-custom-component==0.13.375

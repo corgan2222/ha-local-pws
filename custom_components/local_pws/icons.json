@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "sensor": {
+      "dew_point": { "default": "mdi:thermometer-water" },
+      "heat_index": { "default": "mdi:sun-thermometer" },
+      "rain_rate": { "default": "mdi:weather-pouring" },
+      "rain_today": { "default": "mdi:weather-rainy" },
+      "uv_index": { "default": "mdi:weather-sunny-alert" },
+      "wind_gust": { "default": "mdi:weather-windy" }
+    }
+  }
+}

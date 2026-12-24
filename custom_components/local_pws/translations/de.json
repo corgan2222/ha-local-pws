@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wetterstation einrichten",
+        "description": "Trage hier dieselbe ID und denselben Schlüssel ein wie in der Station. Einer der beiden Dienste reicht. Meldungen mit anderen Zugangsdaten werden abgelehnt.",
+        "data": {
+          "wunderground_id": "Wunderground Stations-ID",
+          "wunderground_key": "Wunderground Stations-Schlüssel",
+          "weathercloud_id": "Weathercloud ID",
+          "weathercloud_key": "Weathercloud Schlüssel",
+          "forecast_entity": "Quelle der Vorhersage",
+          "port": "Port"
+        },
+        "data_description": {
+          "wunderground_id": "Die Stations-ID, die in der Station eingetragen ist.",
+          "wunderground_key": "Der Stations-Schlüssel, der in der Station eingetragen ist, nicht das Passwort der Webseite.",
+          "weathercloud_id": "Die Weathercloud ID, die in der Station eingetragen ist.",
+          "weathercloud_key": "Der Weathercloud Schlüssel, der in der Station eingetragen ist.",
+          "port": "Die meisten Stationen können nur an Port 80 senden.",
+          "forecast_entity": "Eine vorhandene Wetter-Entität, die Vorhersage und Wetterlage (sonnig, bewölkt usw.) liefert."
+        }
+      },
+      "reconfigure": {
+        "title": "Wetterstation ändern",
+        "description": "Ändere die Zugangsdaten oder den Port. Gespeicherte Schlüssel werden nicht angezeigt: Lass einen Schlüssel leer, damit er bleibt. Wenn du einen Dienst nicht mehr nutzt, leere seine ID.",
+        "data": {
+          "wunderground_id": "Wunderground Stations-ID",
+          "wunderground_key": "Wunderground Stations-Schlüssel",
+          "weathercloud_id": "Weathercloud ID",
+          "weathercloud_key": "Weathercloud Schlüssel",
+          "port": "Port"
+        },
+        "data_description": {
+          "wunderground_id": "Die Stations-ID, die in der Station eingetragen ist.",
+          "wunderground_key": "Der Stations-Schlüssel, der in der Station eingetragen ist, nicht das Passwort der Webseite.",
+          "weathercloud_id": "Die Weathercloud ID, die in der Station eingetragen ist.",
+          "weathercloud_key": "Der Weathercloud Schlüssel, der in der Station eingetragen ist.",
+          "port": "Die meisten Stationen können nur an Port 80 senden."
+        }
+      }
+    },
+    "error": {
+      "incomplete": "ID und Schlüssel gehören zusammen, bitte beide ausfüllen.",
+      "no_service": "Fülle ID und Schlüssel für mindestens einen Dienst aus.",
+      "port_in_use": "Ein anderes Programm benutzt diesen Port bereits.",
+      "port_denied": "Home Assistant darf diesen Port nicht öffnen."
+    },
+    "abort": {
+      "reconfigure_successful": "Die Einstellungen wurden gespeichert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vorhersage",
+        "description": "Lass das Feld leer, wenn du die Station ohne Vorhersage nutzen willst.",
+        "data": {
+          "forecast_entity": "Quelle der Vorhersage"
+        },
+        "data_description": {
+          "forecast_entity": "Eine vorhandene Wetter-Entität, die Vorhersage und Wetterlage (sonnig, bewölkt usw.) liefert."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperatur"
+      },
+      "dew_point": {
+        "name": "Taupunkt"
+      },
+      "heat_index": {
+        "name": "Hitzeindex"
+      },
+      "indoor_temperature": {
+        "name": "Innentemperatur"
+      },
+      "humidity": {
+        "name": "Luftfeuchtigkeit"
+      },
+      "indoor_humidity": {
+        "name": "Innenluftfeuchtigkeit"
+      },
+      "wind_speed": {
+        "name": "Windgeschwindigkeit"
+      },
+      "wind_gust": {
+        "name": "Windböen"
+      },
+      "wind_direction": {
+        "name": "Windrichtung"
+      },
+      "pressure": {
+        "name": "Luftdruck"
+      },
+      "rain_rate": {
+        "name": "Regenrate"
+      },
+      "rain_today": {
+        "name": "Regen heute"
+      },
+      "uv_index": {
+        "name": "UV-Index"
+      },
+      "solar_irradiance": {
+        "name": "Sonnenstrahlung"
+      }
+    }
+  },
+  "exceptions": {
+    "port_unavailable": {
+      "message": "Port {port} lässt sich nicht öffnen: {error}"
+    }
+  }
+}

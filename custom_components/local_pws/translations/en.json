@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up the weather station",
+        "description": "Enter the same ID and key here that are entered in the station. One of the two services is enough. Uploads with other credentials are rejected.",
+        "data": {
+          "wunderground_id": "Wunderground station ID",
+          "wunderground_key": "Wunderground station key",
+          "weathercloud_id": "Weathercloud ID",
+          "weathercloud_key": "Weathercloud key",
+          "forecast_entity": "Forecast source",
+          "port": "Port"
+        },
+        "data_description": {
+          "wunderground_id": "The station ID that is entered in the station.",
+          "wunderground_key": "The station key that is entered in the station, not the password of the website.",
+          "weathercloud_id": "The Weathercloud ID that is entered in the station.",
+          "weathercloud_key": "The Weathercloud key that is entered in the station.",
+          "port": "Most stations can only send to port 80.",
+          "forecast_entity": "An existing weather entity that provides the forecast and the condition (sunny, cloudy and so on)."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the weather station",
+        "description": "Change the credentials or the port. Stored keys are not shown: leave a key empty to keep it. To stop using a service, clear its ID.",
+        "data": {
+          "wunderground_id": "Wunderground station ID",
+          "wunderground_key": "Wunderground station key",
+          "weathercloud_id": "Weathercloud ID",
+          "weathercloud_key": "Weathercloud key",
+          "port": "Port"
+        },
+        "data_description": {
+          "wunderground_id": "The station ID that is entered in the station.",
+          "wunderground_key": "The station key that is entered in the station, not the password of the website.",
+          "weathercloud_id": "The Weathercloud ID that is entered in the station.",
+          "weathercloud_key": "The Weathercloud key that is entered in the station.",
+          "port": "Most stations can only send to port 80."
+        }
+      }
+    },
+    "error": {
+      "incomplete": "ID and key belong together, please fill in both.",
+      "no_service": "Fill in ID and key for at least one service.",
+      "port_in_use": "Another program already uses this port.",
+      "port_denied": "Home Assistant is not allowed to open this port."
+    },
+    "abort": {
+      "reconfigure_successful": "The settings have been saved."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Forecast",
+        "description": "Leave the field empty to use the station without a forecast.",
+        "data": {
+          "forecast_entity": "Forecast source"
+        },
+        "data_description": {
+          "forecast_entity": "An existing weather entity that provides the forecast and the condition (sunny, cloudy and so on)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperature"
+      },
+      "dew_point": {
+        "name": "Dew point"
+      },
+      "heat_index": {
+        "name": "Heat index"
+      },
+      "indoor_temperature": {
+        "name": "Indoor temperature"
+      },
+      "humidity": {
+        "name": "Humidity"
+      },
+      "indoor_humidity": {
+        "name": "Indoor humidity"
+      },
+      "wind_speed": {
+        "name": "Wind speed"
+      },
+      "wind_gust": {
+        "name": "Wind gust"
+      },
+      "wind_direction": {
+        "name": "Wind direction"
+      },
+      "pressure": {
+        "name": "Pressure"
+      },
+      "rain_rate": {
+        "name": "Rain rate"
+      },
+      "rain_today": {
+        "name": "Rain today"
+      },
+      "uv_index": {
+        "name": "UV index"
+      },
+      "solar_irradiance": {
+        "name": "Solar irradiance"
+      }
+    }
+  },
+  "exceptions": {
+    "port_unavailable": {
+      "message": "Port {port} cannot be opened: {error}"
+    }
+  }
+}
